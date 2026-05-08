@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>FAQs – SAMADHAAN</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fffdf7;
+            color: #3d2532;
+        }
+        header {
+            background: #8d2068;
+            color: #fff;
+            padding: 0;
+        }
+        .topbar {
+            padding: 9px 18px 2px 18px;
+            font-size: 1.1rem;
+            background: #8d2068;
+            color: #fff3f1;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .menu-links a {
+            color: #fff3f1;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .menu-links a:hover,
+        .menu-links a:focus {
+            background: #c35d87;
+            color: #fff;
+            outline: none;
+        }
+        .main-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 22px;
+            background: #fffdf7;
+            border-bottom: 2px solid #8d2068;
+        }
+        .main-header .emblem {
+            height: 62px;
+            margin-right: 22px;
+        }
+        .TITLECARD {
+            font-size: 2.7rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #8d2068;
+            text-shadow: 1px 1px 0 #f3daf2;
+            margin: 0;
+        }
+        nav {
+            background: #8d2068;
+            display: flex;
+            align-items: center;
+            padding: 8px 22px;
+        }
+        .nav-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+            align-items: center;
+        }
+        .nav-btn, .dropdown-toggle {
+            background: #fff3f1;
+            color: #8d2068;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 18px;
+            margin-right: 4px;
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        .nav-btn:hover, .dropdown-toggle:hover,
+        .nav-btn:focus, .dropdown-toggle:focus {
+            background: #eec6ed;
+            color: #8d2068;
+            outline: none;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #fff3f1;
+            min-width: 140px;
+            z-index: 1;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgb(141 32 104 / 14%);
+            margin-top: 3px;
+        }
+        .dropdown-content a {
+            color: #8d2068;
+            padding: 9px 16px;
+            display: block;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .dropdown-content a:hover,
+        .dropdown-content a:focus {
+            background: #f8e0f0;
+        }
+        .nav-right-group {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+        .language-label {
+            margin-right: 6px;
+        }
+        select#languageSelect {
+            padding: 3px 7px;
+            border-radius: 4px;
+            border: 1px solid #c082a1;
+            background: #fff3f1;
+            color: #8d2068;
+            font-weight: 500;
+        }
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .faq-card {
+            background: #fff8fe;
+            border-radius: 22px;
+            box-shadow: 0 6px 30px rgba(140,32,104,0.08);
+            margin: 54px 0 30px 0;
+            padding: 50px 30px 30px 30px;
+            max-width: 960px;
+            width: 97vw;
+            text-align: left;
+        }
+        .faq-card h1 {
+            color: #8d2068;
+            font-size: 2.1rem;
+            font-weight: 900;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align:center;
+            letter-spacing: 1.2px;
+        }
+        .faq-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0 0 0;
+        }
+        .faq-card ul li {
+            background: #fef5e8;
+            margin-bottom: 22px;
+            padding: 18px 25px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px #c174bb05;
+            font-size: 1.09em;
+        }
+        .faq-card ul li b {
+            color: #8d2068;
+        }
+        .feedback-section {
+            max-width: 640px;
+            margin: 0 auto 45px auto;
+            padding: 28px;
+            background: #fff7e6;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px #94176322;
+            text-align: center;
+        }
+        .feedback-section h2 {
+            color: #941763;
+            margin-bottom: 14px;
+            font-size: 1.5em;
+        }
+        .feedback-section p {
+            color: #4b1839;
+            font-size: 1.08em;
+            margin-bottom: 20px;
+        }
+        .feedback-section button {
+            background: #941763;
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.13em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 2px 8px #94176344;
+        }
+        .feedback-section button:hover, .feedback-section button:focus {
+            background: #b93b91;
+        }
+        .feedback-section small, .feedback-section .hint {
+            color: #666;
+            font-size: 0.94em;
+            display:block;
+            margin-top:14px;
+        }
+        footer {
+            background: #8d2068;
+            color: #fff3f1;
+            text-align: center;
+            padding: 13px 10px 14px 10px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-top: 44px;
+        }
+        @media (max-width: 900px) {
+            .faq-card, .feedback-section {padding: 17px 5vw 17px 5vw;}
+            .faq-card h1 { font-size: 1.35rem; }
+        }
+        @media (max-width: 600px) {
+            .main-header .emblem { height: 44px; }
+            .TITLECARD { font-size: 1.23rem; }
+            .faq-card, .feedback-section {padding: 9px 2vw 9px 2vw;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <span>ISSUED IN PUBLIC INTEREST FOR THE CITIZENS OF BHARAT <br /> by the people of BHARAT</span>
+            <div class="menu-links">
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="FAQs.html" class="active-link">FAQs/Help</a>
+                <a href="map.html">Map</a>
+            </div>
+        </div>
+        <div class="main-header">
+            <img src="Screenshot 2025-09-13 020811.png" alt="Emblem" class="emblem" />
+            <p id="title" class="TITLECARD">SAMADHAAN</p>
+        </div>
+        <nav>
+            <div class="nav-btn-group">
+                <button id="viewStatusBtn" class="nav-btn">View Greviences</button>
+                <div class="dropdown nav-btn-group-item">
+                    <button id="nodalOfficersBtn" class="nav-btn dropdown-toggle" >Nodal PG Officers ▼</button>
+                    <div id="nodalDropdown" class="dropdown-content">
+                        <a href="nodalstate.html" id="stateLink">State</a>
+                        <a href="nodalcentral.html" id="centralLink">Central</a>
+                    </div>
+                </div>
+                <button id="grievanceBtn" class="nav-btn">Grievance</button>
+                <button id="authorityBtn" class="nav-btn">Nodal Authority for Appeal</button>
+                <div class="nav-right-group">
+                    <span class="language-label">Language :</span>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="faq-card">
+            <h1>Frequently Asked Questions</h1>
+            <ul>
+                <li><b>What is SAMADHAAN?</b><br>
+                    SAMADHAAN is a digital platform for citizens to easily report, track, and resolve public grievances related to government agencies and civic services.
+                </li>
+                <li><b>Who can use SAMADHAAN?</b><br>
+                    Any resident citizen or visitor facing a civic or government service issue can lodge complaints and suggestions using the portal.
+                </li>
+                <li><b>What types of issues can be reported?</b><br>
+                    Problems like garbage, broken streetlights, water supply, potholes, or complaints about delay or inefficiency in government services can be reported.
+                </li>
+                <li><b>How do I file a grievance?</b><br>
+                    Click the ‘REGISTER ISSUE’ button, enter details and any supporting files, and submit for instant routing to the concerned office.
+                </li>
+                <li><b>How do I check status?</b><br>
+                    Use ‘VIEW STATUS’ from homepage or navigation. Check progress, resolution, and assigned officer anytime using your complaint ID.
+                </li>
+                <li><b>How is the complaint routed to the right authority?</b><br>
+                    The platform automatically suggests and sends your grievance to the correct central/state/municipal department based on your selections.
+                </li>
+                <li><b>Are my details public?</b><br>
+                    No, your information is secure. Only authorized officials can access your details for grievance redressal.
+                </li>
+                <li><b>What if I am not satisfied?</b><br>
+                    Use ‘Nodal Authority for Appeal’ to escalate your grievance to higher authorities if you are not satisfied with the resolution.
+                </li>
+                <li><b>Can I track or rate the grievance after resolution?</b><br>
+                    Yes, after your complaint is resolved, you can rate feedback and leave your review to help improve accountability.
+                </li>
+                <li><b>Still need help?</b><br>
+                    Use the ‘CONTACT US’ button or visit our helpdesk for further assistance related to your grievance or portal navigation.
+                </li>
+            </ul>
+        </section>
+        <section class="feedback-section">
+            <h2>We Value Your Feedback</h2>
+            <p>Have suggestions or facing issues with the platform? Let us know — your feedback helps us improve SAMADHAAN.</p>
+            <a href="mailto:samadhaan.gravitycoders@gmail.com" target="_blank">
+                <button>Send Feedback via Email</button>
+            </a>
+            <small class="hint">Clicking the button will open your default email client.</small>
+        </section>
+    </main>
+    <footer>
+        © 2025 SAMADHAAN — Platform for civic engagement and transparency.
+    </footer>
+    <script>
+        document.getElementById('grievanceBtn').onclick = function () {
+            window.location.href = 'greviences.html';
+        };
+        document.getElementById('authorityBtn').onclick = function () {
+            window.location.href = 'nodalappeal.html';
+        };
+        document.getElementById('viewStatusBtn').onclick = function () {
+            window.location.href = 'profile.html';
+        };
+        document.getElementById('Registerbtn')?.onclick = function () {
+            window.location.href = 'greviences.html';
+        };
+        document.getElementById('contact')?.onclick = function () {
+            window.location.href = 'contact.html';
+        };
+        document.getElementById('nodalOfficersBtn').addEventListener('click', function(event) {
+            event.stopPropagation();
+            let dropdown = document.getElementById('nodalDropdown');
+            if (dropdown.style.display === "flex") {
+                dropdown.style.display = "none";
+            } else {
+                dropdown.style.display = "flex";
+                dropdown.style.flexDirection = "column";
+            }
+        });
+        window.addEventListener('click', function() {
+            let dropdown = document.getElementById('nodalDropdown');
+            if (dropdown.style.display === "flex") {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

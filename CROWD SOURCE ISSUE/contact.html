@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAMADHAAN - Contact Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fffdf7;
+      color: #4d2b2b;
+    }
+    header {
+      background: #8d2068;
+      color: #fff;
+      padding: 0;
+    }
+    .topbar {
+      padding: 9px 18px 2px 18px;
+      font-size: 1.1rem;
+      background: #8d2068;
+      color: #fff3f1;
+      letter-spacing: 1px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .menu-links a {
+      color: #fff3f1;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: background 0.2s;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .menu-links a:hover,
+    .menu-links a:focus {
+      background: #c35d87;
+      color: #fff;
+      outline: none;
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 22px;
+      background: #fffdf7;
+      border-bottom: 2px solid #8d2068;
+    }
+    .main-header .emblem {
+      height: 62px;
+      margin-right: 22px;
+    }
+    .TITLECARD {
+      font-size: 2.7rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #8d2068;
+      text-shadow: 1px 1px 0 #f3daf2;
+      margin: 0;
+    }
+    nav {
+      background: #8d2068;
+      display: flex;
+      align-items: center;
+      padding: 8px 22px;
+    }
+    .nav-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      align-items: center;
+    }
+    .nav-btn, .dropdown-toggle {
+      background: #fff3f1;
+      color: #8d2068;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      margin-right: 4px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .nav-btn:hover, .dropdown-toggle:hover,
+    .nav-btn:focus, .dropdown-toggle:focus {
+      background: #eec6ed;
+      color: #8d2068;
+      outline: none;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #fff3f1;
+      min-width: 140px;
+      z-index: 1;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgb(141 32 104 / 14%);
+      margin-top: 3px;
+    }
+    .dropdown-content a {
+      color: #8d2068;
+      padding: 9px 16px;
+      display: block;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .dropdown-content a:hover,
+    .dropdown-content a:focus {
+      background: #f8e0f0;
+    }
+    .nav-right-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+    .language-label {
+      margin-right: 6px;
+    }
+    select#languageSelect {
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #c082a1;
+      background: #fff3f1;
+      color: #8d2068;
+      font-weight: 500;
+    }
+    footer {
+      background: #8d2068;
+      color: #fff3f1;
+      text-align: center;
+      padding: 13px 10px 14px 10px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin-top: 53px;
+    }
+    main {
+      max-width: 1150px;
+      margin: 34px auto 34px auto;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+    .contact {
+      background: #fff8fe;
+      border-radius: 22px;
+      box-shadow: 0 6px 30px rgba(140,32,104,0.1);
+      padding: 54px 30px;
+      width: 100%;
+      max-width: 920px;
+      margin-top: 16px;
+    }
+    .contact .content h2 {
+      font-size: 2.6rem;
+      color: #8d2068;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .contact .content p {
+      font-size: 1.1rem;
+      color: #653458;
+      max-width: 720px;
+      margin: 0 auto 37px auto;
+      text-align: center;
+      user-select: text;
+    }
+    .contactInfo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 34px 30px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .box {
+      background: #ffe1f0;
+      padding: 30px 24px;
+      border-radius: 16px;
+      box-shadow: 0 3px 21px rgba(140, 32, 104, 0.07);
+      width: 265px;
+      text-align: center;
+      user-select: text;
+      transition: all 0.16s;
+      border: 1.5px solid #f8e0f0;
+    }
+    .box:hover {
+      box-shadow: 0 7px 35px #de50c6a6;
+      transform: translateY(-7px) scale(1.03);
+      border-color: #fa91f5;
+    }
+    .icon {
+      font-size: 2.8rem;
+      color: #f290af;
+      margin-bottom: 17px;
+      user-select: none;
+    }
+    .box h3 {
+      font-size: 1.15rem;
+      color: #862b37;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .box p {
+      color: #4d2b2b;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .txt {
+      font-size: 1.25rem;
+      color: #8d2068;
+      font-weight: 900;
+      margin-top: 40px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .sci {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .sci li a {
+      font-size: 2rem;
+      color: #8d2068;
+      transition: color 0.2s;
+    }
+    .sci li a:hover, .sci li a:focus {
+      color: #f290af;
+      outline: none;
+    }
+    @media (max-width: 900px) {
+      .contactInfo { gap: 20px 17px; }
+      .contact { padding: 30px 7px; }
+      main { margin: 24px 0; }
+    }
+    @media (max-width: 600px) {
+      .main-header .emblem { height: 45px; }
+      .TITLECARD { font-size: 1.4rem; }
+      .contact .content h2 { font-size: 1.7rem; }
+      .box { padding: 16px 7px; max-width: 96vw; width: 100%; }
+      .contactInfo { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span>ISSUED IN PUBLIC INTEREST FOR THE CITIZENS OF BHARAT<br>by the people of BHARAT</span>
+      <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="FAQs.html">FAQs/Help</a>
+        <a href="map.html">Map</a>
+      </div>
+    </div>
+    <div class="main-header">
+      <img src="Screenshot 2025-09-13 020811.png" alt="Emblem" class="emblem" />
+      <p class="TITLECARD">SAMADHAAN</p>
+    </div>
+    <nav>
+      <div class="nav-btn-group">
+        <button id="viewStatusBtn" class="nav-btn">View Grievances</button>
+        <div class="dropdown nav-group-item">
+          <button id="nodalOfficersBtn" class="nav-btn dropdown-toggle">Nodal Officers ▼</button>
+          <div id="nodalDropdown" class="dropdown-content">
+            <a href="nodalstate.html" id="stateLink">State</a>
+            <a href="nodalcentral.html" id="centralLink">Central</a>
+          </div>
+        </div>
+        <button id="grievanceBtn" class="nav-btn">Grievance</button>
+        <button id="authorityBtn" class="nav-btn">Nodal Authority for Appeal</button>
+        <div class="nav-right-group">
+          <span class="language-label">Language :</span>
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="contact">
+      <div class="content">
+        <h2>Contact Us</h2>
+        <p>If you have questions about the SAMADHAAN platform, wish to report a civic issue, or want to collaborate with us, please get in touch.</p>
+      </div>
+      <div class="contactInfo" role="main">
+        <div class="box" role="region" aria-labelledby="addressTitle">
+          <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h3 id="addressTitle">Address</h3>
+          <p>IMS Engineering College<br>Ghaziabad (UP), 201015, India</p>
+        </div>
+        <div class="box" role="region" aria-labelledby="phoneTitle">
+          <div class="icon"><i class="fa-solid fa-phone"></i></div>
+          <h3 id="phoneTitle">Phone</h3>
+          <p>+91-7417069839</p>
+        </div>
+        <div class="box" role="region" aria-labelledby="emailTitle">
+          <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+          <h3 id="emailTitle">Email</h3>
+          <p>samadhaan.gravitycoders@gmail.com</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="txt">Connect With Us</h2>
+        <ul class="sci" role="list" aria-label="Social media links">
+          <li><a href="https://www.instagram.com/_samadhaan_official_/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+          <li><a href="https://www.facebook.com/samadhaan.official" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+          <li><a href="https://x.com/samadhaan_in" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    © 2025 SAMADHAAN — Platform for civic engagement and transparency.
+  </footer>
+  <script>
+    document.getElementById('grievanceBtn').onclick = () => {
+      window.location.href = 'greviences.html';
+    };
+    document.getElementById('authorityBtn').onclick = () => {
+      window.location.href = 'nodalappeal.html';
+    };
+    document.getElementById('viewStatusBtn').onclick = () => {
+      window.location.href = 'profile.html';
+    };
+    // Dropdown for Nodal Officers
+    const nodalButton = document.getElementById('nodalOfficersBtn');
+    const nodalDropdown = document.getElementById('nodalDropdown');
+    nodalButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nodalDropdown.style.display = (nodalDropdown.style.display === 'block') ? 'none' : 'block';
+    });
+    document.addEventListener('click', () => {
+      nodalDropdown.style.display = 'none';
+    });
+    
+
+  </script>
+</body>
+</html>

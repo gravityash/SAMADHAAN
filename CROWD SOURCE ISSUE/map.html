@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Map - SAMADHAAN</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+body {
+  background: #fffdf7;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  color: #3d2532;
+}
+.topbar {
+  padding: 9px 18px 2px 18px;
+  font-size: 1.1rem;
+  background: #8d2068;
+  color: #fff3f1;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.menu-links a {
+  color: #fff3f1;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  font-weight: 600;
+  margin-right: 6px;
+}
+.menu-links a:hover,
+.menu-links a:focus,
+.menu-links .active-link {
+  background: #c35d87;
+  color: #fff;
+  outline: none;
+}
+.main-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 22px;
+  background: #fffdf7;
+  border-bottom: 2px solid #8d2068;
+}
+.main-header .emblem {
+  height: 62px;
+  margin-right: 22px;
+}
+.TITLECARD {
+  font-size: 2.7rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #8d2068;
+  text-shadow: 1px 1px 0 #f3daf2;
+  margin: 0;
+}
+nav {
+  background: #8d2068;
+  display: flex;
+  align-items: center;
+  padding: 8px 22px;
+}
+.nav-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+.nav-btn,
+.dropdown-toggle {
+  background: #fff3f1;
+  color: #8d2068;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  margin-right: 4px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.nav-btn:hover,
+.dropdown-toggle:hover,
+.nav-btn:focus,
+.dropdown-toggle:focus {
+  background: #eec6ed;
+  color: #8d2068;
+  outline: none;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #fff3f1;
+  min-width: 140px;
+  z-index: 1;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgb(141 32 104 / 14%);
+  margin-top: 3px;
+}
+.dropdown-content a {
+  color: #8d2068;
+  padding: 9px 16px;
+  display: block;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.dropdown-content a:hover,
+.dropdown-content a:focus {
+  background: #f8e0f0;
+}
+.nav-right-group {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.language-label {
+  margin-right: 6px;
+}
+select#languageSelect {
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid #c082a1;
+  background: #fff3f1;
+  color: #8d2068;
+  font-weight: 500;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.container {
+  max-width: 1060px; /* Set container width to 960px */
+  margin: 56px auto 40px auto;
+  padding: 30px 28px;
+  background: #fff8fe;
+  border-radius: 22px;
+  box-shadow: 0 6px 30px rgba(140, 32, 104, 0.08);
+  border: 1.5px solid #f8e0f0;
+  text-align: center;
+  width: 1900px;
+}
+h1 {
+  color: #8d2068;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  font-size: 2.4rem;
+  margin-bottom: 22px;
+}
+p {
+  font-size: 1.1rem;
+  color: #653458;
+  margin-top: 0;
+  margin-bottom: 38px;
+}
+.map-controls-ui {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 38px;
+}
+.map-location-form {
+  display: flex;
+  gap: 18px;
+  background: #fff3f1;
+  padding: 22px 28px;
+  border-radius: 22px;
+  border: 1.8px solid #f8e0f0;
+  box-shadow: 0 5px 21px rgba(140, 32, 104, 0.07);
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  justify-content: center;
+}
+.map-location-input {
+  border: none;
+  border-bottom: 2.3px solid #862b37;
+  outline: none;
+  font-size: 1.14em;
+  padding: 12px 16px;
+  background: transparent;
+  width: 65%;
+  color: #653458;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.34s ease;
+}
+.map-location-input:focus {
+  border-bottom: 3px solid #af2e45;
+  background: #fdf1f7;
+}
+.map-go-btn {
+  background: #862b37;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  font-size: 1.15em;
+  border-radius: 18px;
+  padding: 12px 36px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #af2e45cc;
+  transition: background 0.3s ease, transform 0.15s ease;
+  user-select: none;
+}
+.map-go-btn:hover,
+.map-go-btn:focus {
+  background: #af2e45;
+  transform: translateY(-3px) scale(1.05);
+  outline: none;
+}
+.location-info {
+  font-weight: 700;
+  color: #862b37;
+  font-size: 1.1em;
+  min-height: 1.6em;
+  margin-top: 8px;
+}
+iframe {
+  width: 100%;
+  max-width: 960px; /*keeping it same as previous style for consistency*/
+  height: 500px;
+  border-radius: 22px;
+  border: none;
+  box-shadow: 0 8px 30px rgba(175, 46, 69, 0.25);
+  transition: box-shadow 0.3s ease;
+}
+iframe:focus {
+  box-shadow: 0 0 0 4px #af2e45;
+  outline: none;
+}
+@media (max-width: 768px) {
+  .map-location-form {
+    padding: 16px 24px;
+    gap: 12px;
+  }
+  .map-location-input {
+    width: 60%;
+    font-size: 1.05em;
+    padding: 10px 14px;
+  }
+  .map-go-btn {
+    font-size: 1.05em;
+    padding: 10px 32px;
+  }
+  iframe {
+    height: 400px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span>ISSUED IN PUBLIC INTEREST FOR THE CITIZENS OF BHARAT<br />by the people of BHARAT</span>
+    <div class="menu-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="FAQs.html">FAQs/Help</a>
+      <a href="map.html" class="active-link">Map</a>
+    </div>
+  </div>
+  <div class="main-header">
+    <img src="Screenshot 2025-09-13 020811.png" alt="Emblem" class="emblem" />
+    <p class="TITLECARD">SAMADHAAN</p>
+  </div>
+  <nav>
+    <div class="nav-btn-group">
+      <button id="viewStatusBtn" class="nav-btn">View Grievances</button>
+      <div class="dropdown nav-btn-group-item">
+        <button id="nodalOfficersBtn" class="nav-btn dropdown-toggle">Nodal PG Officers ▼</button>
+        <div id="nodalDropdown" class="dropdown-content">
+          <a href="nodalstate.html">State</a>
+          <a href="nodalcentral.html">Central</a>
+        </div>
+      </div>
+      <button id="grievanceBtn" class="nav-btn">Grievance</button>
+      <button id="authorityBtn" class="nav-btn">Nodal Authority for Appeal</button>
+      <div class="nav-right-group">
+        <span class="language-label">Language :</span>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="container">
+    <h1>INDIA MAP</h1>
+    <p>Enter the department address below and click <b>Go</b> to find it on the map.</p>
+    <div class="map-controls-ui">
+      <form class="map-location-form" onsubmit="return false;">
+        <input class="map-location-input" id="locationInput" type="text" placeholder="Type an address or department name" aria-label="Department address input" />
+        <button type="submit" class="map-go-btn" id="goBtn">Go</button>
+      </form>
+      <div class="location-info" id="locationInfo"></div>
+    </div>
+    <iframe id="mapIframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30765493.77262258!2d61.02101754100091!3d19.731627470788023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1759165107893!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="0"></iframe>
+  </div>
+</main>
+<footer> © 2025 SAMADHAAN — Platform for civic engagement and transparency.</footer>
+<script>
+  // Navigation Dropdown Logic
+  const nodalBtn = document.getElementById('nodalOfficersBtn');
+  const nodalDropdown = document.getElementById('nodalDropdown');
+  nodalBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    nodalDropdown.style.display = nodalDropdown.style.display === 'block' ? 'none' : 'block';
+  });
+  document.addEventListener('click', () => { nodalDropdown.style.display = 'none'; });
+
+  document.getElementById('authorityBtn').addEventListener('click', () => { location.href = 'nodalappeal.html'; });
+  document.getElementById('viewStatusBtn').addEventListener('click', () => { location.href = 'profile.html'; });
+  document.getElementById('grievanceBtn').addEventListener('click', () => { location.href = 'greviences.html'; });
+
+  // Map interaction
+  const locationInput = document.getElementById('locationInput');
+  const goBtn = document.getElementById('goBtn');
+  const mapIframe = document.getElementById('mapIframe');
+  const locationInfo = document.getElementById('locationInfo');
+
+  goBtn.addEventListener('click', () => {
+    const query = locationInput.value.trim();
+    if (query.length > 0) {
+      const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+      mapIframe.src = embedUrl;
+      locationInfo.textContent = `Showing results for "${query}"`;
+    } else {
+      locationInfo.textContent = "Please enter a location or department name.";
+    }
+  });
+
+  document.getElementById('locationInput').addEventListener('keydown', e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      goBtn.click();
+    }
+  });
+</script>
+</body>
+</html>

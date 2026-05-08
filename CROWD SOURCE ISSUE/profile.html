@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grievance Profiles - SAMADHAAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: #fffdf7;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      user-select: none;
+      color: #4d2b2b;
+    }
+    header {
+      background: #8d2068;
+      color: #fff;
+      padding: 0;
+    }
+    .topbar {
+      padding: 9px 18px 2px 18px;
+      font-size: 1.1rem;
+      background: #8d2068;
+      color: #fff3f1;
+      letter-spacing: 1px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .menu-links a {
+      color: #fff3f1;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: background 0.2s;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .menu-links a:hover,
+    .menu-links a:focus {
+      background: #c35d87;
+      color: #fff;
+      outline: none;
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 22px;
+      background: #fffdf7;
+      border-bottom: 2px solid #8d2068;
+    }
+    .main-header .emblem {
+      height: 62px;
+      margin-right: 22px;
+    }
+    .TITLECARD {
+      font-size: 2.7rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #8d2068;
+      text-shadow: 1px 1px 0 #f3daf2;
+      margin: 0;
+    }
+    nav {
+      background: #8d2068;
+      display: flex;
+      align-items: center;
+      padding: 8px 22px;
+    }
+    .nav-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      align-items: center;
+    }
+    footer {
+      background: #8d2068;
+      color: #fff3f1;
+      text-align: center;
+      padding: 13px 10px 14px 10px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin-top: 53px;
+    }
+    .nav-btn, .dropdown-toggle {
+      background: #fff3f1;
+      color: #8d2068;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      margin-right: 4px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .nav-btn:hover, .dropdown-toggle:hover,
+    .nav-btn:focus, .dropdown-toggle:focus {
+      background: #eec6ed;
+      color: #8d2068;
+      outline: none;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #fff3f1;
+      min-width: 140px;
+      z-index: 1;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgb(141 32 104 / 14%);
+      margin-top: 3px;
+    }
+    .dropdown-content a {
+      color: #8d2068;
+      padding: 9px 16px;
+      display: block;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .dropdown-content a:hover,
+    .dropdown-content a:focus {
+      background: #f8e0f0;
+    }
+    .nav-right-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+    .language-label {
+      margin-right: 6px;
+    }
+    select#languageSelect {
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #c082a1;
+      background: #fff3f1;
+      color: #8d2068;
+      font-weight: 500;
+    }
+    main {
+      max-width: 1150px;
+      margin: 34px auto;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+    h1 {
+      font-size: 2.8rem;
+      color: #ff7d22;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px #e07a1d;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    p.description {
+      color: #60204a;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 36px;
+      text-align: center;
+      max-width: 720px;
+    }
+    p{
+      text-align: center;
+    }
+    .grievance-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      width: 100%;
+    }
+    .grievance-profile {
+      display: flex;
+      background: #23272a;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px #ff7d22a0;
+      width: 360px;
+      height: 240px;
+      overflow: hidden;
+      cursor: default;
+      user-select: none;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      color: #cad0db;
+      outline: none;
+    }
+    .grievance-profile:hover,
+    .grievance-profile:focus-visible,
+    .grievance-profile.active {
+      box-shadow: 0 14px 48px #ff7d22cc, 0 0 0 2px #ff3a3a;
+      transform: translateY(-5px);
+      z-index: 10;
+    }
+    .profile-photo-container {
+      flex: 7;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .grievance-profile:hover .profile-photo {
+      transform: scale(1.06);
+    }
+    .profile-desc-container {
+      flex: 2.5;
+      background: #14171a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      flex-direction: column;
+      width: 100%;
+    }
+    .profile-meta {
+      font-size: 0.8rem;
+      color: #ede2c2;
+      margin-bottom: 7px;
+      letter-spacing: 0.25px;
+      opacity: 0.85;
+      display: block;
+      text-align: left;
+    }
+    .profile-desc {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f7a437;
+      line-height: 1.4;
+      text-align: left;
+      margin-bottom: 4px;
+      user-select: text;
+    }
+    .show-more-btn {
+      color: #ff7d22;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.89rem;
+      text-decoration: underline;
+      padding: 0;
+      margin-left: 3px;
+      font-family: inherit;
+      transition: color 0.25s;
+    }
+    .show-more-btn:hover,
+    .show-more-btn:focus {
+      color: #ffc256;
+      outline: none;
+    }
+    .profile-vote-container {
+      flex: 1;
+      background: #ff7d22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top-right-radius: 18px;
+      border-bottom-right-radius: 18px;
+      user-select: none;
+      padding: 6px 0;
+    }
+    .vote-button {
+      font-size: 28px;
+      color: #60204a;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 0;
+      transition: color 0.3s ease;
+      width: 36px;
+      display: flex;
+      justify-content: center;
+      user-select: none;
+      position: relative;
+    }
+    .vote-button:hover::after,
+    .vote-button:focus::after {
+      content: attr(aria-label);
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #60204a;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8em;
+      opacity: 0.93;
+      z-index: 19;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .vote-button:focus {
+      outline: 2px solid #ffc256;
+      outline-offset: 2px;
+    }
+    .vote-button.voted-up {
+      color: #ff3a3a;
+      transform: scale(1.18);
+    }
+    .vote-button.voted-down {
+      color: #3a81ff;
+      transform: scale(1.18);
+    }
+    .vote-count {
+      font-size: 1.4em;
+      font-weight: 900;
+      color: #60204a;
+      user-select: none;
+      line-height: 1;
+      min-width: 38px;
+      text-align: center;
+    }
+    @media (max-width: 400px) {
+      .grievance-profile {
+        flex-direction: column;
+        width: 95vw;
+        height: auto;
+      }
+      .profile-photo-container,
+      .profile-desc-container,
+      .profile-vote-container {
+        flex: none;
+        width: 100%;
+        border-radius: 0;
+      }
+      .profile-photo-container {
+        height: 220px;
+      }
+      .profile-desc-container {
+        padding: 14px 12px;
+        background: #14171a;
+      }
+      .profile-desc {
+        font-size: 1rem;
+        text-align: center;
+      }
+      .profile-meta {
+        text-align: center;
+        margin-bottom: 4px;
+      }
+      .profile-vote-container {
+        flex-direction: row;
+        justify-content: space-around;
+        border-radius: 0 0 18px 18px;
+        padding: 12px 0;
+      }
+      .vote-button {
+        margin: 0;
+        font-size: 2rem;
+        width: auto;
+      }
+      .vote-count {
+        font-size: 1.2rem;
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span>ISSUED IN PUBLIC INTEREST FOR THE CITIZENS OF BHARAT <br /> by the people of BHARAT</span>
+      <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="FAQs.html">FAQs/Help</a>
+        <a href="map.html">Site Map</a>
+      </div>
+    </div>
+    <div class="main-header">
+      <img src="Screenshot 2025-09-13 020811.png" alt="Emblem" class="emblem" />
+      <p class="TITLECARD">SAMADHAAN</p>
+    </div>
+    <nav>
+      <div class="nav-btn-group">
+        <button id="viewStatusBtn" class="nav-btn">View Grievances</button>
+        <div class="dropdown nav-btn-group-item">
+          <button id="nodalOfficersBtn" class="nav-btn dropdown-toggle">Nodal PG Officers ▼</button>
+          <div id="nodalDropdown" class="dropdown-content">
+            <a href="nodalstate.html">State</a>
+            <a href="nodalcentral.html">Central</a>
+          </div>
+        </div>
+        <button id="grievanceBtn" class="nav-btn">Grievance</button>
+        <button id="authorityBtn" class="nav-btn">Nodal Authority for Appeal</button>
+        <div class="nav-right-group">
+          <span class="language-label">Language :</span>
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header" role="banner">
+        <h1>Grievances Submitted By Users</h1>
+        <p>Browse, upvote, and support issues faced by citizens.</p>
+      </div>
+      <section class="grievance-cards" aria-live="polite" aria-label="Grievance profiles">
+        <!-- Grievance cards here -->
+        <!-- example card -->
+        <article class="grievance-profile" tabindex="0" aria-label="Grievance about Water Supply by Rajeev Kumar">
+          <div class="profile-photo-container">
+            <img src="NOLIGHT.webp" alt="Rajeev Kumar" class="profile-photo" />
+          </div>
+          <div class="profile-desc-container">
+            <div class="profile-meta">
+              <span class="reporter-name">Rajeev Kumar</span> • <span class="reporter-city">Patna</span>
+            </div>
+            <div class="profile-desc">
+              <span class="desc-short">Water supply has been cut for over 3 days...</span>
+              <button class="show-more-btn">Show More</button>
+              <span class="desc-full" style="display:none;">
+                Water supply has been cut for over 3 days with no information from municipal authorities. Urgent resolution requested.
+              </span>
+            </div>
+          </div>
+          <div class="profile-vote-container" role="region" aria-label="Voting controls">
+            <button class="vote-button upvote" aria-pressed="false" aria-label="Upvote">▲</button>
+            <div class="vote-count">7</div>
+            <button class="vote-button downvote" aria-pressed="false" aria-label="Downvote">▼</button>
+          </div>
+        </article>
+        <!-- Add more grievance cards as needed -->
+         <!-- Profile 2 -->
+<article class="grievance-profile" tabindex="0" aria-label="Grievance about Garbage Collection by Simran Kaur">
+  <div class="profile-photo-container">
+    <img src="garbage.webp" alt="Simran Kaur" class="profile-photo" />
+  </div>
+  <div class="profile-desc-container">
+    <div class="profile-meta">
+      <span class="reporter-name">Simran Kaur</span> • <span class="reporter-city">Delhi</span>
+    </div>
+    <div class="profile-desc">
+      <span class="desc-short">Repeated missed garbage pickup causing hygiene issues...</span>
+      <button class="show-more-btn">Show More</button>
+      <span class="desc-full" style="display:none;">
+        Repeated missed garbage pickup causing hygiene issues and pileup.
+      </span>
+    </div>
+  </div>
+  <div class="profile-vote-container" role="region" aria-label="Voting controls">
+    <button class="vote-button upvote" aria-pressed="false" aria-label="upvote">▲</button>
+    <div class="vote-count">14</div>
+    <button class="vote-button downvote" aria-pressed="false" aria-label="Downvote">▼</button>
+  </div>
+</article>
+
+<!-- Profile 3 -->
+<article class="grievance-profile" tabindex="0" aria-label="Grievance about Streetlight Not Working by Ashutosh Singh">
+  <div class="profile-photo-container">
+    <img src="broken-streetlight.webp" alt="Ashutosh Singh" class="profile-photo" />
+  </div>
+  <div class="profile-desc-container">
+    <div class="profile-meta">
+      <span class="reporter-name">Ashutosh Singh</span> • <span class="reporter-city">Lucknow</span>
+    </div>
+    <div class="profile-desc">
+      <span class="desc-short">Streetlights have been non-functional for two weeks...</span>
+      <button class="show-more-btn">Show More</button>
+      <span class="desc-full" style="display:none;">
+        Streetlights have been non-functional for two weeks causing safety risks at night.
+      </span>
+    </div>
+  </div>
+  <div class="profile-vote-container" role="region" aria-label="Voting controls">
+    <button class="vote-button upvote" aria-pressed="false" aria-label="Upvote">▲</button>
+    <div class="vote-count">21</div>
+    <button class="vote-button downvote" aria-pressed="false" aria-label="Downvote">▼</button>
+  </div>
+</article>
+
+<!-- Repeat duplicates if needed as per your earlier code -->
+
+      </section>
+    </div>
+  </main>
+  <footer>
+    © 2025 SAMADHAAN — Platform for civic engagement and transparency.
+  </footer>
+  <script>
+    // Activate grievance profile card on click or keyboard focus
+    document.querySelectorAll('.grievance-profile').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.grievance-profile').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+      card.addEventListener('focus', () => {
+        document.querySelectorAll('.grievance-profile').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+
+    // Show more description toggle
+    document.querySelectorAll('.show-more-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const desc = btn.parentNode;
+        desc.querySelector('.desc-short').style.display = 'none';
+        btn.style.display = 'none';
+        desc.querySelector('.desc-full').style.display = 'inline';
+      });
+    });
+
+    // Voting buttons logic
+    document.querySelectorAll('.grievance-profile').forEach(profile => {
+      const upBtn = profile.querySelector('.upvote');
+      const downBtn = profile.querySelector('.downvote');
+      const voteCount = profile.querySelector('.vote-count');
+      let votes = parseInt(voteCount.textContent, 10);
+      let voteState = 0;
+
+      function updateVotes() {
+        voteCount.textContent = votes;
+        upBtn.classList.toggle('voted-up', voteState === 1);
+        downBtn.classList.toggle('voted-down', voteState === -1);
+        upBtn.setAttribute('aria-pressed', voteState === 1);
+        downBtn.setAttribute('aria-pressed', voteState === -1);
+        upBtn.disabled = voteState !== 0;
+        downBtn.disabled = voteState !== 0;
+      }
+
+      upBtn.addEventListener('click', () => {
+        if (voteState === 1) {
+          votes--;
+          voteState = 0;
+        } else {
+          if (voteState === -1) votes++;
+          votes++;
+          voteState = 1;
+        }
+        updateVotes();
+      });
+
+      downBtn.addEventListener('click', () => {
+        if (voteState === -1) {
+          votes++;
+          voteState = 0;
+        } else {
+          if (voteState === 1) votes--;
+          votes--;
+          voteState = -1;
+        }
+        updateVotes();
+      });
+
+      updateVotes();
+    });
+
+    // Navigation dropdown toggle
+    const nodalBtn = document.getElementById('nodalOfficersBtn');
+    const nodalDropdown = document.getElementById('nodalDropdown');
+
+    nodalBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      nodalDropdown.style.display = nodalDropdown.style.display === 'block' ? 'none' : 'block';
+    });
+    document.addEventListener('click', () => {
+      nodalDropdown.style.display = 'none';
+    });
+
+    // Navigation buttons
+    document.getElementById('authorityBtn').onclick = () => location.href = 'nodalappeal.html';
+    document.getElementById('viewStatusBtn').onclick = () => location.href = 'profile.html';
+    document.getElementById('grievanceBtn').onclick = () => location.href = 'greviences.html';
+  </script>
+</body>
+</html>

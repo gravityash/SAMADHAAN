@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAMADHAAN - Enter Grievance</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fffdf7;
+      color: #4d2b2b;
+      user-select: none;
+    }
+    header {
+      background: #8d2068;
+      color: #fff3f1;
+    }
+    .topbar {
+      padding: 9px 18px 2px 18px;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .menu-links a {
+      color: #fff3f1;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-right: 6px;
+      transition: background 0.2s;
+    }
+    .menu-links a:hover,
+    .menu-links a:focus {
+      background: #c35d87;
+      color: #fff;
+      outline: none;
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 22px;
+      background: #fffdf7;
+      border-bottom: 2px solid #8d2068;
+    }
+    .main-header .emblem {
+      height: 62px;
+      margin-right: 22px;
+    }
+    .TITLECARD {
+      font-size: 2.7rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #8d2068;
+      text-shadow: 1px 1px 0 #f3daf2;
+      margin: 0;
+      flex-grow: 1;
+      text-align: center;
+    }
+    nav {
+      background: #8d2068;
+      display: flex;
+      align-items: center;
+      padding: 8px 22px;
+    }
+    .nav-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      align-items: center;
+    }
+    .nav-right-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+    .language-label {
+      margin-right: 6px;
+      color: #fff3f1;
+      font-weight: 600;
+    }
+    select#languageSelect {
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #c082a1;
+      background: #fff3f1;
+      color: #8d2068;
+      font-weight: 500;
+    }
+    main {
+      max-width: 1150px;
+      margin: 34px auto;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .grievance-form-container {
+      background: #fff8fe;
+      border-radius: 22px;
+      box-shadow: 0 6px 30px rgba(140, 32, 104, 0.1);
+      padding: 54px 30px;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .grievance-form-title {
+      font-size: 2.6rem;
+      color: #8d2068;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    form.grievance-form label {
+      display: block;
+      font-weight: 700;
+      color: #8d2068;
+      margin-bottom: 6px;
+      user-select: text;
+    }
+    form.grievance-form input[type="text"],
+    form.grievance-form select,
+    form.grievance-form textarea,
+    form.grievance-form input[type="file"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #e9c2e5;
+      font-size: 1rem;
+      font-family: inherit;
+      margin-bottom: 18px;
+      user-select: auto;
+      box-sizing: border-box;
+    }
+    form.grievance-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    form.grievance-form .submit-btn {
+      background: #8d2068;
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 0;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    form.grievance-form .submit-btn:hover,
+    form.grievance-form .submit-btn:focus {
+      background: #a72a85;
+      outline: none;
+    }
+    @media (max-width: 600px) {
+      .main-header .emblem {
+        height: 45px;
+        margin-right: 10px;
+      }
+      .TITLECARD {
+        font-size: 1.8rem;
+      }
+      .grievance-form-container {
+        padding: 36px 16px;
+      }
+      .grievance-form-title {
+        font-size: 2rem;
+      }
+    }
+    footer {
+      background: #8d2068;
+      color: #fff3f1;
+      text-align: center;
+      padding: 13px 10px 14px 10px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin-top: 53px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span>ISSUED IN PUBLIC INTEREST FOR THE CITIZENS OF BHARAT <br /> by the people of BHARAT</span>
+      <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="FAQs.html">FAQs/Help</a>
+        <a href="map.html">Site Map</a>
+      </div>
+    </div>
+    <div class="main-header">
+      <img src="Screenshot 2025-09-13 020811.png" alt="Emblem" class="emblem" />
+      <p class="TITLECARD">SAMADHAAN</p>
+    </div>
+    <nav>
+      <div class="nav-btn-group">
+        <div class="nav-right-group">
+          <span class="language-label">Language :</span>
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="grievance-form-container">
+      <div class="grievance-form-title">Enter Your Grievance</div>
+      <form class="grievance-form" enctype="multipart/form-data" method="post" action="connect-samaadhan.php">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required autocomplete="name" placeholder="Enter your name" />
+
+        <label for="authority">Concerned Authorities</label>
+        <input type="text" id="authority" name="authority" required placeholder="Enter authority name or department" />
+
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" required autocomplete="street-address" placeholder="Enter address" />
+
+        <label for="issue">Issue Description</label>
+        <textarea id="issue" name="issue" required placeholder="Describe the issue"></textarea>
+
+        <label for="numPeople">No. of People Affected</label>
+        <select id="numPeople" name="numPeople" required>
+          <option value="">Select number</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11+">11 or more</option>
+        </select>
+
+        <label for="proof">Problem Proof (Photo/Video)</label>
+        <input type="file" id="proof" name="proof" accept="image/*,video/*" required />
+
+        <button type="submit" class="submit-btn">Submit Grievance</button>
+      </form>
+    </div>
+  </main>
+  <footer>
+    © 2025 SAMADHAAN — Platform for civic engagement and transparency.
+  </footer>
+</body>
+</html>

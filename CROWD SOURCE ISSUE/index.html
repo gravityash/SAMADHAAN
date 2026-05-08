@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SAMADHAAN - Public Grievance Redressal Platform</title>
+  <style>
+    :root {
+      --primary: #97156f;
+      --primary-light: #fceefb;
+      --secondary: #4f5692;
+      --gray: #757575;
+      --card-bg: #fff;
+      --section-bg: #fff8e1;
+      --action-btn: #99176c;
+      --action-btn-hover: #7b1354;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fbfaf7;
+      color: #34333f;
+      box-sizing: border-box;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary);
+      color: white;
+      padding: 10px 32px;
+      flex-wrap: wrap;
+    }
+    .menu-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-links a {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-size: 0.99em;
+      font-weight: 500;
+      margin-left: 8px;
+      text-decoration: none;
+      transition: background 0.18s, box-shadow 0.18s;
+    }
+    .menu-links a:hover {
+      box-shadow: 0 1px 6px var(--primary-light);
+      background: var(--action-btn-hover);
+    }
+    .main-header {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 28px 0 18px 0;
+    }
+    .main-header img {
+      height: 70px;
+    }
+    .site-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      margin: 12px 0 3px 0;
+    }
+    .site-tagline {
+      font-size: 1.03em;
+      font-weight: 400;
+      opacity: 0.94;
+    }
+    .main-nav {
+      background: #fff8e1;
+      box-shadow: 0 4px 13px #f7e9f6;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .main-nav .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1.5px solid #eee;
+      color: #31345a;
+      font-weight: 500;
+      border-radius: 9px;
+      font-size: 1.07em;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s, border 0.15s;
+    }
+    .main-nav .nav-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px #f5eaf5;
+      border-color: var(--primary);
+    }
+    .main-nav .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .main-nav .dropdown {
+      position: relative;
+    }
+    .main-nav .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 110%;
+      left: 0;
+      min-width: 170px;
+      background: #fff;
+      border: 1px solid #e5c4e6;
+      box-shadow: 0 5px 36px #cfa9cb29;
+      border-radius: 8px;
+      flex-direction: column;
+      z-index: 99;
+    }
+    .main-nav .dropdown-content.show {
+      display: flex;
+    }
+    .main-nav .dropdown-content a {
+      padding: 12px 16px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid #f5eaf5;
+      transition: background 0.15s;
+    }
+    .main-nav .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+    .main-nav .dropdown-content a:hover {
+      background: #f5eaf5;
+    }
+    .main-nav .lang-switch {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      color: #34333f;
+    }
+    /* HERO WITH BACKGROUND IMAGE */
+    .hero {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(120deg, #97156fc0 30%, #fd8551bb 100%), 
+        url('WhatsApp Image 2025-10-05 at 12.34.55_2139fc16.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .hero {
+  min-height: 450px; /* adjust as needed */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  /* IMAGE and GRADIENT together: */
+  background: 
+    linear-gradient(120deg, #97156fc0 30%, #fd8551bb 100%),
+    url('WhatsApp Image 2025-10-05 at 12.34.55_2139fc16.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+    .hero h1 {
+      font-size: 2.85rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 18px #83175c66;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin: 7px 0;
+      text-shadow: 0 1px 6px #97156f55;
+    }
+    .hero .hero-btn {
+      margin-top: 32px;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 10px;
+      border: none;
+      padding: 18px 42px;
+      font-size: 1.23em;
+      font-weight: 700;
+      box-shadow: 0 7px 22px #8c48af33;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, transform 0.17s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero .hero-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    /* How it works & Steps */
+    .section {
+      background: #fffbe9;
+      padding: 55px 0 38px 0;
+      text-align: center;
+    }
+    .section h2 {
+      font-size: 2.45em;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .section .section-sub {
+      color: #798696;
+      font-size: 1.18em;
+      margin-bottom: 35px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      max-width: 1100px;
+      margin: 0 auto;
+      margin-bottom: 2rem;
+    }
+    .step-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 26px #e6dcea22;
+      padding: 38px 36px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.16s, transform 0.18s;
+      border: 1.5px solid #f2e7ee;
+    }
+    .step-card:hover {
+      box-shadow: 0 12px 38px #b265a422;
+      transform: scale(1.03);
+    }
+    .step-icon {
+      background: #f5eaf5;
+      color: var(--primary);
+      font-size: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 100px;
+      width: 70px;
+      height: 70px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 18px #b16fa136;
+    }
+    .step-title {
+      color: #222;
+      font-size: 1.3em;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+    .step-num {
+      font-size: 1.11em;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 1.04em;
+      color: #798696;
+      margin-top: 6px;
+    }
+
+    /* Actions */
+    .actions-section {
+      padding: 60px 0 40px 0;
+      background: #fff;
+      text-align: center;
+    }
+    .actions-section h2 {
+      font-size: 2.1em;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .actions-section .section-sub {
+      color: #728299;
+      font-size: 1.15em;
+      margin-bottom: 37px;
+    }
+    .actions-grid {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 34px;
+      margin: 0 auto;
+      max-width: 1100px;
+      flex-wrap: wrap;
+    }
+    .action-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 26px #e8d5ef60;
+      padding: 42px 28px 32px 28px;
+      width: 315px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1.5px solid #f2e7ee;
+      justify-content: flex-end;
+      transition: box-shadow 0.15s, transform 0.17s;
+      position: relative;
+    }
+    .action-card:hover {
+      box-shadow: 0 16px 42px #9f6ab822;
+      transform: scale(1.028);
+    }
+    .action-icon {
+      background: linear-gradient(135deg, var(--primary) 60%, #fd8551 100%);
+      color: #fff;
+      border-radius: 13px;
+      width: 54px;
+      height: 54px;
+      font-size: 2em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .action-title {
+      font-size: 1.35em;
+      font-weight: 700;
+      color: #1a1a25;
+      margin: 0 0 6px 0;
+    }
+    .action-desc {
+      color: #798696;
+      font-size: 1.05em;
+      margin-bottom: 23px;
+      min-height: 52px;
+    }
+    .action-btn {
+      background: var(--action-btn);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.13em;
+      padding: 13px 38px;
+      box-shadow: 0 4px 16px #c981b611;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background .18s, transform .17s;
+    }
+    .action-btn:hover {
+      background: var(--action-btn-hover);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 32px 20px 18px 20px;
+      font-size: 1.04em;
+      margin-top: 38px;
+    }
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-copy {
+      font-weight: 600;
+      font-size: 1.15em;
+      margin-bottom: 6px;
+    }
+    .footer-sub {
+      font-size: .97em;
+      color: #fbe6ff;
+      opacity: 0.93;
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      color: #fbe6ff;
+      margin-top: 17px;
+      font-size: 1.01em;
+    }
+    .footer-links a {
+      color: #fff;
+      text-decoration: underline;
+      margin: 0 9px;
+    }
+
+    @media (max-width: 1040px) {
+      .steps-grid, .actions-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        gap: 26px;
+      }
+      .steps-grid { gap: 18px; }
+      .actions-grid { gap: 18px; }
+    }
+    @media (max-width: 650px) {
+      .main-header {
+        padding: 18px 2vw;
+      }
+      .main-header img { height: 54px;}
+      .steps-grid, .actions-grid {
+        padding: 0 12px;
+        gap: 18px;
+      }
+      .step-card, .action-card {
+        padding: 22px 8vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>ISSUED IN PUBLIC INTEREST FOR THE CITIZENS OF BHARAT <br> by the people of BHARAT</span>
+  <div class="menu-links">
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="FAQs.html">FAQs/Help</a>
+    <a href="map.html">Map</a>
+  </div>
+</div>
+
+<div class="main-header">
+  <img src="Screenshot 2025-09-13 020811.png" alt="Emblem"/>
+  <div class="site-title">SAMADHAAN</div>
+  <div class="site-tagline">Public Grievance Redressal Platform</div>
+</div>
+
+<div class="main-nav">
+  <button class="nav-btn"><span>👁️</span> View Grievances</button>
+  <div class="dropdown">
+    <button class="nav-btn" id="nodalBtn"><span>👤</span> Nodal Officers ▼</button>
+    <div class="dropdown-content" id="nodalDropdown">
+      <a href="nodalstate.html">State</a>
+      <a href="nodalcentral.html">Central</a>
+    </div>
+  </div>
+  <button class="nav-btn selected"><span>📋</span> Lodge Grievance</button>
+  <button class="nav-btn" id="Appeal"><span>⚖️</span> Appeal Authority</button>
+  <span class="lang-switch"><span>🌐</span> English</span>
+</div>
+
+<div class="hero">
+  <h1>Your Voice Matters</h1>
+  <p>Having an issue with a government service or department?</p>
+  <p>SAMADHAAN provides a transparent, efficient platform to register and track your grievances. Get your concerns resolved quickly and fairly.</p>
+  <button class="hero-btn" id="registerissue2"><span>📋</span> Lodge Your Grievance →</button>
+</div>
+
+<section class="section">
+  <h2>How It Works</h2>
+  <div class="section-sub">
+    Simple and transparent process to ensure your grievance is heard and resolved
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-icon">👤</div>
+      <div class="step-num">Step 1</div>
+      <div class="step-title">Register</div>
+      <div class="step-desc">Create your account with basic details and verify your identity.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">📝</div>
+      <div class="step-num">Step 2</div>
+      <div class="step-title">Submit Grievance</div>
+      <div class="step-desc">Fill out the grievance form with all relevant details and documents.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🔍</div>
+      <div class="step-num">Step 3</div>
+      <div class="step-title">Track Status</div>
+      <div class="step-desc">Monitor your grievance progress in real-time with unique tracking ID.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">✔️</div>
+      <div class="step-num">Step 4</div>
+      <div class="step-title">Get Resolution</div>
+      <div class="step-desc">Receive updates and final resolution from the concerned department.</div>
+    </div>
+  </div>
+</section>
+
+<section class="actions-section">
+  <h2>Quick Actions</h2>
+  <div class="section-sub">Access key services and track your grievances with ease</div>
+  <div class="actions-grid">
+    <div class="action-card">
+      <div class="action-icon">📝</div>
+      <div class="action-title">Register Issue</div>
+      <div class="action-desc">Submit your grievance online with ease. Our simple form guides you through the process step by step.</div>
+      <button class="action-btn" id="registerissue">Lodge Grievance →</button>
+    </div>
+    <div class="action-card">
+      <div class="action-icon">👁️</div>
+      <div class="action-title">View Grievances</div>
+      <div class="action-desc">Track the status of your submitted grievances in real-time. Stay updated on every action taken.</div>
+      <button class="action-btn" id="profile">View grievance →</button>
+    </div>
+    <div class="action-card">
+      <div class="action-icon">📞</div>
+      <div class="action-title">Contact Us</div>
+      <div class="action-desc">Need help? Our support team is here to assist you. Reach out for guidance and support.</div>
+      <button class="action-btn"id="contact">Get Help →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-copy">SAMADHAAN</div>
+    <div class="footer-sub">Public Grievance Redressal Platform</div>
+    <div>
+      © 2025 SAMADHAAN. All rights reserved.<br>
+      Designed and developed for transparent and efficient public service
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a> •
+      <a href="#">Terms of Service</a> •
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+<script>
+  // Nodal Officers Dropdown
+  document.getElementById('nodalBtn').addEventListener('click', function (event) {
+    event.stopPropagation();
+    document.getElementById('nodalDropdown').classList.toggle('show');
+  });
+  window.addEventListener('click', function () {
+    document.getElementById('nodalDropdown').classList.remove('show');
+  });
+  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="cuKdPXgvIXKlO7kK7VaFp";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+document.querySelector('.nav-btn:nth-child(1)').addEventListener('click', () => {
+  window.location.href = 'profile.html'; // Redirect to view grievances page
+});
+
+document.getElementById('nodalBtn').addEventListener('click', () => {
+  // Toggle dropdown visibility handled separately, no redirect on button click
+});
+
+document.querySelector('.nav-btn.selected').addEventListener('click', () => {
+  window.location.href = 'greviences.html'; // Redirect to lodge grievance page
+});
+
+document.getElementById('registerissue2').addEventListener('click', function() {
+  window.location.href = 'greviences.html'; // Change this URL as needed
+});
+document.getElementById('profile').addEventListener('click', function() {
+  window.location.href = 'profile.html'; // Change this URL as needed
+});
+document.getElementById('contact').addEventListener('click', function() {
+  window.location.href = 'contact.html'; // Change this URL as needed
+});
+document.getElementById('registerissue').addEventListener('click', function() {
+  window.location.href = 'greviences.html'; // Change this URL as needed
+});
+document.getElementById('Appeal').addEventListener('click', function() {
+  window.location.href = 'nodalappeal.html'; // Change this URL as needed
+});
+</script>
+</body>
+</html>
